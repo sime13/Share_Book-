@@ -1,0 +1,23 @@
+## .NET
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## Visual Studio
+.vs/
+*.rsuser
+
+## Logs & temp
+logs/
+*.log
+
+## Uploads (ficheiros dos utilizadores não vão para o repo)
+wwwroot/uploads/
+
+## Environment / secrets
+appsettings.Production.json
+*.pfx
+*.p12

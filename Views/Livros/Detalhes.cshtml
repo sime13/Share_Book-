@@ -1,0 +1,61 @@
+@model ShareBook.Models.Livro
+@{
+    ViewData["Title"] = Model.Titulo;
+}
+
+<div class="row">
+    <div class="col-md-3 text-center mb-4">
+        @if (!string.IsNullOrEmpty(Model.CapaUrl))
+        {
+            <img src="@Model.CapaUrl" class="img-fluid rounded shadow" alt="@Model.Titulo" style="max-height:350px" />
+        }
+        else
+        {
+            <div class="d-flex align-items-center justify-content-center bg-light rounded shadow" style="height:300px">
+                <i class="bi bi-book text-secondary" style="font-size:5rem"></i>
+            </div>
+        }
+    </div>
+
+    <div class="col-md-9">
+        <h1 class="fw-bold">@Model.Titulo</h1>
+        <p class="text-muted fs-5">por <strong>@Model.Autor</strong></p>
+
+        <div class="mb-3">
+            <span class="badge bg-primary me-2">@Model.Categoria?.Nome</span>
+            @if (Model.AnoPublicacao.HasValue)
+            {
+                <span class="badge bg-secondary">@Model.AnoPublicacao</span>
+            }
+        </div>
+
+        @if (!string.IsNullOrEmpty(Model.Descricao))
+        {
+            <p class="mt-3">@Model.Descricao</p>
+        }
+
+        <p class="text-muted small mt-3">
+            <i class="bi bi-person me-1"></i>Partilhado por <strong>@Model.Utilizador?.Email</strong>
+            em @Model.DataPartilha.ToString("dd/MM/yyyy")
+        </p>
+
+        <div class="d-flex gap-3 mt-4">
+            @if (!string.IsNullOrEmpty(Model.FicheiroUrl))
+            {
+                <a href="@Model.FicheiroUrl" class="btn btn-success btn-lg" download>
+                    <i class="bi bi-download me-2"></i>Descarregar PDF
+                </a>
+            }
+            <a asp-action="Index" class="btn btn-outline-secondary btn-lg">
+                <i class="bi bi-arrow-left me-1"></i>Voltar
+            </a>
+            @if (User.Identity?.Name == Model.Utilizador?.Email)
+            {
+                <a asp-action="Eliminar" asp-route-id="@Model.Id" class="btn btn-outline-danger btn-lg"
+                   onclick="return confirm('Tem a certeza que pretende eliminar este livro?')">
+                    <i class="bi bi-trash me-1"></i>Eliminar
+                </a>
+            }
+        </div>
+    </div>
+</div>
